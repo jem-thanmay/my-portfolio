@@ -3,7 +3,7 @@
 
 
  html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0">
@@ -62,9 +62,14 @@ nav{position:fixed;top:0;left:0;right:0;z-index:300;display:flex;justify-content
 .nav-center a{font-size:clamp(0.65rem,1.5vw,0.8rem);letter-spacing:0.12em;color:var(--text2);transition:color 0.2s;text-decoration:none}
 .nav-center a:active{color:var(--acc)}
 .nav-right{display:flex;align-items:center;gap:clamp(0.5rem,2vw,1rem)}
-.theme-btn{display:flex;background:var(--bg2);border:1px solid var(--border);overflow:hidden;border-radius:2px}
-.theme-btn span{padding:clamp(0.2rem,1vw,0.35rem) clamp(0.4rem,1.5vw,0.8rem);font-size:clamp(0.55rem,1.2vw,0.7rem);letter-spacing:0.1em;color:var(--text2);transition:all 0.2s;cursor:pointer;user-select:none}
-.theme-btn span.active{background:var(--acc);color:var(--bg)}
+.theme-switch{position:relative;display:flex;align-items:center;justify-content:space-between;width:52px;height:26px;padding:0 6px;background:var(--bg2);border:1px solid var(--border);border-radius:999px;cursor:pointer;color:var(--text2);flex-shrink:0;-webkit-tap-highlight-color:transparent}
+.theme-switch:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.ts-icon{display:flex;position:relative;z-index:1;transition:color 0.25s}
+.ts-knob{position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:var(--acc);transition:transform 0.25s ease}
+.theme-switch[aria-checked="true"] .ts-knob{transform:translateX(26px)}
+.theme-switch[aria-checked="true"] .ts-moon,.theme-switch[aria-checked="false"] .ts-sun{color:#fff}
+
+
 .status-dot{width:clamp(4px,1.5vw,6px);height:clamp(4px,1.5vw,6px);background:var(--acc3);border-radius:50%;animation:pulse 2.5s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
 
@@ -370,7 +375,7 @@ nav{background:rgba(16,14,12,0.96) !important}
 
 
 /* Allow text selection on content, disable only on UI elements */
-nav,button,.theme-btn,.hamburger,.pill-link,.mobile-nav-items,.life-card,.book-card,.currently-card,.learning-card{-webkit-user-select:none;user-select:none}
+nav,button,.theme-switch,.hamburger,.pill-link,.mobile-nav-items,.life-card,.book-card,.currently-card,.learning-card{-webkit-user-select:none;user-select:none}
 
 
 /* CURRENTLY FEATURED CARD */
@@ -838,10 +843,7 @@ body.has-dot,body.has-dot *{cursor:none!important}
     </div>
   </div>
   <div class="nav-right">
-    <div class="theme-btn" id="theme-toggle">
-      <span class="active" data-theme="dark">DARK</span>
-      <span data-theme="light">LIGHT</span>
-    </div>
+    <button type="button" class="theme-switch" id="theme-toggle" role="switch" aria-checked="false" aria-label="Switch between light and dark mode"><span class="ts-icon ts-sun"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span class="ts-icon ts-moon"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="ts-knob"></span></button>
     <div class="status-dot"></div>
   </div>
 </nav>
@@ -860,7 +862,7 @@ body.has-dot,body.has-dot *{cursor:none!important}
   <div class="stat-item"><div class="stat-num" data-count="92" data-suffix="K">$0</div><div class="stat-label">Annual Savings (Sonata)</div></div>
   <div class="stat-item"><div class="stat-num" data-count="28" data-suffix="%">0</div><div class="stat-label">Resolution Time Cut</div></div>
 </div>
-    <div class="avail-badge"><span class="avail-dot"></span>Open to full-time roles from Dec 2026</div>
+    <div class="avail-badge"><span class="avail-dot"></span>Open to full-time roles</div>
   </div>
   <div class="hero-photos">
     <div class="photo-carousel">
@@ -1069,12 +1071,12 @@ body.has-dot,body.has-dot *{cursor:none!important}
     </div>
 
     <div class="exp-row reveal">
-      <div class="exp-date">Aug 2025 — Jan 2026</div>
+      <div class="exp-date">Sep 2025 — Feb 2026</div>
       <div>
         <div class="exp-role">Humanities Lab, ASU — Data Analyst</div>
         <ul class="exp-bullets">
-          <li>Cut reporting time 30% across 1,000+ faculty records by building Power BI dashboards from scratch</li>
-          <li>Reduced manual effort 40% through Python ETL pipelines; wrote 2 how-to guides so the team could run them independently</li>
+          <li>Analyzed 1.2K faculty records using Python and Excel to improve reporting accuracy and enable more reliable performance tracking</li>
+          <li>Built interactive Power BI dashboards and automated reporting workflows using Python, helping leadership access insights faster and reducing manual reporting effort</li>
         </ul>
       </div>
     </div>
@@ -1118,18 +1120,28 @@ body.has-dot,body.has-dot *{cursor:none!important}
       <div>
         <div class="exp-role">Tutedude — Data Science Intern</div>
         <ul class="exp-bullets">
-          <li>Analyzed 1,000+ behavioral records through EDA; surfaced patterns that informed engagement strategy</li>
-          <li>Built dashboards that gave the team a clearer picture of where learners were dropping off</li>
+          <li>Analyzed 4K user behavioral records using EDA and segmentation techniques to identify engagement patterns</li>
+          <li>Built dashboards that surfaced actionable insights, directly improving product engagement metrics</li>
         </ul>
       </div>
     </div>
 
     <div class="exp-row reveal">
-      <div class="exp-date">Apr 2019 — Jun 2019</div>
+      <div class="exp-date">Apr 2021 — Jul 2021</div>
       <div>
-        <div class="exp-role">Tutedude E-Learning Platform — Marketing Analytics Intern</div>
+        <div class="exp-role">Tutedude — Marketing Analytics Intern</div>
         <ul class="exp-bullets">
           <li>Conducted enrollment analytics across student acquisition campaigns, tracking conversion funnels and segmenting demand data to surface patterns that informed planning and capacity decisions</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-row reveal">
+      <div class="exp-date">2021 — 2022</div>
+      <div>
+        <div class="exp-role">IEEE SB JSSATEB — Undergraduate Research Assistant</div>
+        <ul class="exp-bullets">
+          <li>Contributed to research on NLP-based communication support systems for dementia patients, exploring assistive technologies and language prediction approaches in healthcare AI</li>
         </ul>
       </div>
     </div>
@@ -1485,7 +1497,7 @@ body.has-dot,body.has-dot *{cursor:none!important}
     <div>
             <div class="about-section" style="margin-bottom:1.5rem">
         <h3>Education</h3>
-        <div style="font-size:clamp(0.8rem,1.8vw,0.95rem);color:var(--text2);line-height:1.7">MS Data Science — Arizona State University<br><span style="color:var(--acc);font-size:0.85em">GPA 3.5 · Expected Dec 2026</span><br><br>BE Electronics &amp; Communication Engineering<br><span style="color:var(--acc);font-size:0.85em">JSSATE Bengaluru · 2018 — 2022</span></div>
+        <div style="font-size:clamp(0.8rem,1.8vw,0.95rem);color:var(--text2);line-height:1.7">MS Data Science — Arizona State University<br><span style="color:var(--acc);font-size:0.85em">GPA 3.5 · Jan 2025 - Dec 2026</span><br><br>BE Electronics &amp; Communication Engineering<br><span style="color:var(--acc);font-size:0.85em">JSSATE Bengaluru · 2018 — 2022</span></div>
       </div>
 <div class="about-section">
         <h3>Beyond the screen</h3>
@@ -1531,17 +1543,16 @@ body.has-dot,body.has-dot *{cursor:none!important}
 /* THEME */
 var htmlEl=document.documentElement;
 var themeBtn=document.getElementById('theme-toggle');
-var isDark=localStorage.getItem('theme')!=='light';
-setTheme(isDark);
-themeBtn.querySelectorAll('span').forEach(function(btn){
-  btn.addEventListener('click',function(){setTheme(this.dataset.theme==='dark');});
-});
-function setTheme(dark){
+var saved=null;
+try{saved=localStorage.getItem('theme-v2');}catch(e){}
+var isDark=saved==='dark';
+setTheme(isDark,false);
+themeBtn.addEventListener('click',function(){setTheme(!isDark,true);});
+function setTheme(dark,save){
   isDark=dark;
   htmlEl.setAttribute('data-theme',dark?'dark':'light');
-  themeBtn.querySelector('[data-theme="dark"]').classList.toggle('active',dark);
-  themeBtn.querySelector('[data-theme="light"]').classList.toggle('active',!dark);
-  localStorage.setItem('theme',dark?'dark':'light');
+  themeBtn.setAttribute('aria-checked',dark?'true':'false');
+  if(save){try{localStorage.setItem('theme-v2',dark?'dark':'light');}catch(e){}}
 }
 
 /* NEURAL BACKGROUND */
@@ -1759,7 +1770,7 @@ if('IntersectionObserver' in window){
     document.addEventListener('mousemove',function(e){
       dot.style.transform='translate3d('+e.clientX+'px,'+e.clientY+'px,0) translate(-50%,-50%)';
     },{passive:true});
-    document.querySelectorAll('a,button,.pf-card,.pf-link,.demo-btn,.btn,.pill-link,.s-bubble,.theme-btn span').forEach(function(el){
+    document.querySelectorAll('a,button,.pf-card,.pf-link,.demo-btn,.btn,.pill-link,.s-bubble,.theme-switch').forEach(function(el){
       el.addEventListener('mouseenter',function(){dot.classList.add('hover');});
       el.addEventListener('mouseleave',function(){dot.classList.remove('hover');});
     });
